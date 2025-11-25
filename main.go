@@ -38,14 +38,15 @@ func main() {
 	newREPL(func(check string) error {
 		input := []rune(strings.TrimSpace(check))
 		slices.Sort(input)
-		for {
-			res := lookup[string(input)]
-			if len(res) > 0 {
-				fmt.Printf("\n\rlen(%d) %s", len(input), res)
-				break
-			}
-			input = input[:len(input)-1]
+		// for {
+		res := lookup[string(input)]
+		if len(res) > 0 {
+			fmt.Printf("\n\rlen(%d) %s", len(input), res)
+			// break
 		}
+		// FIXME: this should probably try all letters missing instead of just shortening the key
+		// 	input = input[:len(input)-1]
+		// }
 		return nil
 	})
 }
