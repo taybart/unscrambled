@@ -32,17 +32,34 @@ func newLookup() lookup {
 func (l lookup) check(input string) ([]string, error) {
 	answers := []string{}
 
-	// TODO: check two len's down by removing each letter in the
 	x := []rune(strings.TrimSpace(input))
 	slices.Sort(x)
 	res := l[string(x)]
 	if len(res) > 0 {
 		answers = append(answers, fmt.Sprintf("len(%d) %s", len(input), res))
 	}
-	// FIXME: this should probably try all letters missing instead of just shortening the key
-	// 	input = input[:len(input)-1]
-	// }
+	oneLess := []string{}
+	for _, key := range l.generateVariations(string(x)) {
+		res := l[key]
+		if len(res) > 0 {
+			oneLess = append(oneLess, res...)
+		}
+	}
+	if len(oneLess) > 0 {
+		answers = append(answers, fmt.Sprintf("len(%d) %s", len(input)-1, oneLess))
+	}
 	return answers, nil
+}
+
+func (l lookup) generateVariations(key string) []string {
+	variations := make([]string, 0, len(key))
+
+	for i := 0; i < len(key); i++ {
+		variation := key[:i] + key[i+1:]
+		variations = append(variations, variation)
+	}
+
+	return variations
 }
 
 func run() error {
