@@ -39,26 +39,26 @@ func (l lookup) check(input string) ([]string, error) {
 		answers = append(answers, fmt.Sprintf("len(%d) %s", len(input), res))
 	}
 	oneLess := []string{}
-	for _, key := range l.generateVariations(string(x)) {
+	for _, key := range l.oneLess(string(x)) {
 		res := l[key]
 		if len(res) > 0 {
 			oneLess = append(oneLess, res...)
 		}
 	}
+
 	if len(oneLess) > 0 {
-		answers = append(answers, fmt.Sprintf("len(%d) %s", len(input)-1, oneLess))
+		slices.Sort(oneLess)
+		answers = append(answers, fmt.Sprintf("len(%d) %s", len(input)-1, slices.Compact(oneLess)))
 	}
 	return answers, nil
 }
 
-func (l lookup) generateVariations(key string) []string {
+func (l lookup) oneLess(key string) []string {
 	variations := make([]string, 0, len(key))
-
 	for i := 0; i < len(key); i++ {
 		variation := key[:i] + key[i+1:]
 		variations = append(variations, variation)
 	}
-
 	return variations
 }
 
